@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "name": "logging.sdk",
+      "type": "com.dolbyhub.monitor.config.LogProperties",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "logging.sdk.base-package",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.console-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.env",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.logstash-destination",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.logstash-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.remote-batch-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.remote-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.remote-url",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.response-trace-id-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.service",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.trace-id-header",
+      "type": "java.lang.String",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    },
+    {
+      "name": "logging.sdk.ui-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.dolbyhub.monitor.config.LogProperties"
+    }
+  ],
+  "hints": []
+}

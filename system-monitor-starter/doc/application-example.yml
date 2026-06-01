@@ -1,0 +1,48 @@
+# ==============================================================
+# 系统监控日志 SDK (system-monitor-starter) 完整配置说明
+# 适用场景：全链路日志追踪、跨线程 MDC 透传、按需格式化、远端/Logstash 上报
+# 复制以下配置到您项目的 application.yml 中即可使用
+# ==============================================================
+
+logging:
+  sdk:
+    # ---------------- 基础核心配置 ----------------
+    # 总开关：控制 SDK 的核心过滤器和日志增强功能是否开启。设为 false 则退化为原生日志体系。
+    enabled: true
+    
+    # 当前所属服务的名称，会随日志一起输出和上报，便于在 ELK 中区分服务来源。
+    service: ${spring.application.name:default-service}
+    
+    # 当前服务所处的运行环境（如 dev, test, prod），便于环境隔离。
+    env: ${spring.profiles.active:default-env}
+    
+    # 核心拦截包名：指定哪一层的包路径下的日志需要被 SDK 强力接管并格式化为 JSON。
+    # 建议配置为您的业务主包名（例如 com.yourcompany.business），这样能避免 Tomcat/Spring 的系统日志被转成 JSON 污染控制台。
+    basePackage: com.dolbyhub
+    
+    # ---------------- 链路追踪 Header ----------------
+    # 指定微服务之间或网关传递 TraceID 时使用的 HTTP Header 键名。
+    traceIdHeader: X-Trace-Id
+    
+    # 是否在 HTTP 响应头（Response Header）中自动塞入当前请求的 TraceID。开启后方便前端或客户端同学直接抓包排查问题。
+    responseTraceIdEnabled: true
+    
+    # ---------------- 1. 控制台输出配置 ----------------
+    # 是否开启 JSON 格式日志打印到控制台。
+    # 注意：受 basePackage 控制，只有匹配的包或打上了 @MonitorLog 注解的类才会被转为 JSON 输出。
+    consoleEnabled: true
+    
+    # ---------------- 2. 远端 HTTP 批量上报配置 ----------------
+    # 是否开启通过 HTTP 接口上报日志（适合轻量级监控或内部小集群）。
+    remoteEnabled: false
+    # 远端日志收集接口地址。
+    remoteUrl: http://localhost:8080/test/collect-logs
+    # 本地内存缓冲池的阈值。当内存中积攒的日志条数达到此设定值时，触发一次异步批量上报，极大节省网络 I/O 性能。
+    remoteBatchSize: 100
+    
+    # ---------------- 3. Logstash 统一管道直连配置 ----------------
+    # 是否开启 Logstash TCP 直连管道上报（适合企业级 ELK 高可用微服务架构）。
+    # 开启后，纯净的业务 JSON 日志将使用内部的高性能 RingBuffer 和 TCP 长连接打入 Logstash。
+    logstashEnabled: false
+    # Logstash 收集端监听的 IP 和端口（需 Logstash 端配置 tcp input 且 codec 为 json_lines）。
+    logstashDestination: 127.0.0.1:5000

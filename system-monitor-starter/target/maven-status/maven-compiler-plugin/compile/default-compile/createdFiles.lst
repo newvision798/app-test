@@ -1,0 +1,15 @@
+com\dolbyhub\monitor\filter\MonitorLogbackFilter.class
+com\dolbyhub\monitor\context\LogTracer.class
+com\dolbyhub\monitor\context\Span.class
+com\dolbyhub\monitor\annotation\MonitorLog.class
+com\dolbyhub\monitor\appender\StructuredLayout.class
+com\dolbyhub\monitor\appender\HttpTransport.class
+com\dolbyhub\monitor\appender\LogDataBuilder.class
+META-INF\spring-configuration-metadata.json
+com\dolbyhub\monitor\config\LogProperties.class
+com\dolbyhub\monitor\filter\LogFilter.class
+com\dolbyhub\monitor\appender\LogFilterMatcher.class
+com\dolbyhub\monitor\context\LogContext.class
+com\dolbyhub\monitor\enums\LoggingSceneEnum.class
+com\dolbyhub\monitor\config\LogAutoConfiguration.class
+com\dolbyhub\monitor\appender\RemoteReportAppender.class

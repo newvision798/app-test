@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: app-test
+  profiles:
+    active: dev
+
+logging:
+  sdk:
+    # --- 基础配置 ---
+    enabled: true
+    basePackage: com.dolbyhub
+    service: ${spring.application.name}
+    env: ${spring.profiles.active}
+    
+    # --- 链路透传配置 ---
+    traceIdHeader: X-Trace-Id
+    responseTraceIdEnabled: true
+    
+    # --- 1. 控制台输出 ---
+    consoleEnabled: true
+    
+    # --- 2. 远端 HTTP 批量上报 ---
+    remoteEnabled: false
+    remoteUrl: http://localhost:8080/test/collect-logs
+    remoteBatchSize: 10
+    
+    # --- 3. Logstash TCP 统一管道 ---
+    logstashEnabled: false
+    logstashDestination: 127.0.0.1:5000

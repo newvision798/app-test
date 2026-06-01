@@ -1,0 +1,2 @@
+com.dolbyhub.monitor.config.LogAutoConfiguration
+com.dolbyhub.monitor.config.MonitorUIAutoConfiguration

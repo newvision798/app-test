@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true">
+    <springProperty scope="context" name="SERVICE" source="logging.sdk.service" defaultValue="unknown"/>
+    <springProperty scope="context" name="ENV" source="logging.sdk.env" defaultValue="unknown"/>
+    <springProperty scope="context" name="CONSOLE_ENABLED" source="logging.sdk.consoleEnabled" defaultValue="true"/>
+    <springProperty scope="context" name="REMOTE_ENABLED" source="logging.sdk.remoteEnabled" defaultValue="false"/>
+    <springProperty scope="context" name="REMOTE_URL" source="logging.sdk.remoteUrl"/>
+    <springProperty scope="context" name="REMOTE_BATCH" source="logging.sdk.remoteBatchSize" defaultValue="100"/>
+    <springProperty scope="context" name="LOGGING_SDK_ENABLED" source="logging.sdk.enabled" defaultValue="false"/>
+    <springProperty scope="context" name="BASE_PACKAGE" source="logging.sdk.basePackage" defaultValue=""/>
+    <springProperty scope="context" name="LOGSTASH_ENABLED" source="logging.sdk.logstashEnabled" defaultValue="false"/>
+    <springProperty scope="context" name="LOGSTASH_DESTINATION" source="logging.sdk.logstashDestination" defaultValue="127.0.0.1:5000"/>
+    <springProperty scope="context" name="UI_ENABLED" source="logging.sdk.ui.enabled" defaultValue="true"/>
+    
+    <property name="CONSOLE_LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{50}:%L) - %msg%n"/>
+    
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="com.dolbyhub.monitor.appender.StructuredLayout">
+                <service>${SERVICE}</service>
+                <env>${ENV}</env>
+                <basePackage>${BASE_PACKAGE}</basePackage>
+            </layout>
+        </encoder>
+    </appender>
+
+    <appender name="REMOTE" class="com.dolbyhub.monitor.appender.RemoteReportAppender">
+        <service>${SERVICE}</service>
+        <env>${ENV}</env>
+        <remoteUrl>${REMOTE_URL}</remoteUrl>
+        <batchSize>${REMOTE_BATCH}</batchSize>
+        <basePackage>${BASE_PACKAGE}</basePackage>
+    </appender>
+
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("UI_ENABLED").equals("true")'>
+        <then>
+            <appender name="WEB_UI" class="com.dolbyhub.monitor.appender.WebUIAppender">
+                <service>${SERVICE}</service>
+                <env>${ENV}</env>
+                <basePackage>${BASE_PACKAGE}</basePackage>
+            </appender>
+        </then>
+    </if>
+
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("LOGSTASH_ENABLED").equals("true")'>
+        <then>
+            <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+                <destination>${LOGSTASH_DESTINATION}</destination>
+                <filter class="com.dolbyhub.monitor.filter.MonitorLogbackFilter">
+                    <basePackage>${BASE_PACKAGE}</basePackage>
+                </filter>
+                <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+                    <layout class="com.dolbyhub.monitor.appender.StructuredLayout">
+                        <service>${SERVICE}</service>
+                        <env>${ENV}</env>
+                        <basePackage>${BASE_PACKAGE}</basePackage>
+                    </layout>
+                </encoder>
+            </appender>
+        </then>
+    </if>
+
+    <if condition='property("LOGGING_SDK_ENABLED").equals("false")'>
+        <then>
+            <root level="INFO">
+                <appender-ref ref="STDOUT"/>
+            </root>
+        </then>
+    </if>
+    
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("CONSOLE_ENABLED").equals("true")'>
+        <then>
+            <root level="INFO">
+                <appender-ref ref="CONSOLE"/>
+            </root>
+        </then>
+    </if>
+    
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("REMOTE_ENABLED").equals("true")'>
+        <then>
+            <root level="INFO">
+                <appender-ref ref="REMOTE"/>
+            </root>
+        </then>
+    </if>
+    
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("LOGSTASH_ENABLED").equals("true")'>
+        <then>
+            <root level="INFO">
+                <appender-ref ref="LOGSTASH"/>
+            </root>
+        </then>
+    </if>
+    <if condition='property("LOGGING_SDK_ENABLED").equals("true") &amp;&amp; property("UI_ENABLED").equals("true")'>
+        <then>
+            <root level="INFO">
+                <appender-ref ref="WEB_UI"/>
+            </root>
+        </then>
+    </if>
+</configuration>
